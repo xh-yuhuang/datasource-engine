@@ -62,6 +62,30 @@ homeContent  → tabs=6 [latest:最新 | cat:13:Personal | cat:34:WordPress | ca
 }
 ```
 
+## 基线快照：把"站点改版"变成 CI 红灯
+
+```bash
+npm run baseline:save     # 首次：把当前结构结果存成基线（tests/baseline/ma-tt.json）
+npm run baseline:check    # 之后：每次比对，漂移即退出码 1
+```
+
+快照里**不存正文/标题**，只存结构指纹：tab 列表、条数、封面/角标命中数、条目前 10 条的短哈希与布尔特征、详情/图集/搜索摘要。
+
+漂移示例（故意改基线后）：
+
+```
+⚠️ 与基线存在 2 处差异:
+   - tabs[1].name: "CHANGED" → "Personal"
+   - list.n: 999 → 10
+```
+
+用法要点：
+
+| 场景 | 命令 |
+|---|---|
+| 站点确实改版了，需要接受新状态 | `npm run baseline:save` 后提交快照，diff 就是"这次改了什么" |
+| 只想看漂移不阻断 | `node tools/baseline.mjs check … --soft` |
+
 ## 设计取舍（详见 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [docs/adr.md](docs/adr.md)）
 
 | 决策 | 一句话 |
@@ -75,7 +99,10 @@ homeContent  → tabs=6 [latest:最新 | cat:13:Personal | cat:34:WordPress | ca
 
 ```
 plugins/wp-rest.js          引擎（单文件，可被插件运行时直接加载）
-tools/engine_test.mjs       引擎验收脚本：给 ext → 输出结构指标
+tools/harness.mjs           共享基础件：请求（直连优先/代理回落）+ 桩对象 + 加载插件
+tools/engine_test.mjs       引擎验收：给 ext → 输出结构指标
+tools/baseline.mjs          基线快照：save / check（支持 --soft）
+tests/baseline/ma-tt.json   示例站的结构基线（可提交，无正文）
 examples/wp-rest/           可运行示例（公开站点）
 docs/adr.md                 5 条决策记录（含踩坑）
 ARCHITECTURE.md             分层 / 数据流 / 约束 / 演进

@@ -1,13 +1,15 @@
 {
   "name": "datasource-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Declarative data-source engine for a plugin-based content aggregation client (WordPress REST family)",
+  "description": "Declarative data-source engine for plugin-based content aggregation (WordPress REST family)",
   "type": "module",
   "scripts": {
     "demo": "node tools/engine_test.mjs plugins/wp-rest.js @examples/wp-rest/ext.ma-tt.json",
-    "check": "node --check plugins/wp-rest.js && node --check tools/engine_test.mjs",
-    "test": "node tools/engine_test.mjs plugins/wp-rest.js @examples/wp-rest/ext.ma-tt.json | tee /dev/stderr | grep -q 'homeContent'"
+    "check": "node --check plugins/wp-rest.js && node --check tools/harness.mjs && node --check tools/engine_test.mjs && node --check tools/baseline.mjs",
+    "baseline:save": "node tools/baseline.mjs save plugins/wp-rest.js @examples/wp-rest/ext.ma-tt.json tests/baseline/ma-tt.json",
+    "baseline:check": "node tools/baseline.mjs check plugins/wp-rest.js @examples/wp-rest/ext.ma-tt.json tests/baseline/ma-tt.json",
+    "test": "npm run check && npm run baseline:check"
   },
   "engines": {
     "node": ">=18"

@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "plugin": "wp-rest.js",
+  "ext": {
+    "base": "https://ma.tt",
+    "pageSize": 10,
+    "maxCats": 5,
+    "countFrom": "content",
+    "coverFrom": "content",
+    "tags": false
+  },
+  "tabs": [
+    {
+      "id": "latest",
+      "name": "最新"
+    },
+    {
+      "id": "cat:13",
+      "name": "Personal"
+    },
+    {
+      "id": "cat:34",
+      "name": "WordPress"
+    },
+    {
+      "id": "cat:49",
+      "name": "Gallery"
+    },
+    {
+      "id": "cat:2248",
+      "name": "Tech"
+    },
+    {
+      "id": "cat:2825",
+      "name": "Links"
+    }
+  ],
+  "list": {
+    "n": 10,
+    "withPic": 3,
+    "withBadge": 10,
+    "types": [
+      "gallery"
+    ],
+    "total": 11,
+    "items": [
+      {
+        "h": "76998eefca",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "1317ee0e17",
+        "pic": true,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "efc12f2186",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "71aadbb4fb",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "5e2c811765",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "1db7c386dc",
+        "pic": true,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "3a40be219f",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "cf90a4645f",
+        "pic": true,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "50ac449426",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      },
+      {
+        "h": "1fb4f45111",
+        "pic": false,
+        "badge": true,
+        "type": "gallery"
+      }
+    ]
+  },
+  "category": {
+    "tid": "cat:13",
+    "n": 10,
+    "withPic": 6,
+    "withBadge": 10,
+    "types": [
+      "gallery"
+    ]
+  },
+  "detail": {
+    "titleLen": 17,
+    "badge": "",
+    "gallery": true,
+    "related": 0
+  },
+  "gallery": {
+    "n": 0
+  },
+  "search": {
+    "n": 10,
+    "withPic": 5,
+    "withBadge": 10,
+    "types": [
+      "gallery"
+    ]
+  }
+}

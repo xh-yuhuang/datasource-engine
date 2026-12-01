@@ -68,7 +68,8 @@ App → WebActivity(WebView, 带 m3u8grab 标记)
 | 检查 | 手段 | 失败即表示 |
 |---|---|---|
 | 配置 ↔ 代码 ↔ 文档 | `check_config` | 有人改了配置没登记，或文档过期 |
-| 接口可用性 | `run` / `engine_test` | 站点改版或引擎回归 |
+| 接口可用性 | `engine_test` | 站点改版或引擎回归 |
+| 结构漂移 | `baseline check`（CI 内置） | 条数/角标/图集变化 |
 | 展示比例 | `ratio_probe` | 封面比例变了，需要调 `ratio` |
 | 线上生效 | `publish` 的哈希轮询 | CDN 未刷新 / 发布失败 |
 
