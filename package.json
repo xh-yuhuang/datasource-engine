@@ -1,0 +1,16 @@
+{
+  "name": "datasource-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Declarative data-source engine for a plugin-based content aggregation client (WordPress REST family)",
+  "type": "module",
+  "scripts": {
+    "demo": "node tools/engine_test.mjs plugins/wp-rest.js @examples/wp-rest/ext.ma-tt.json",
+    "check": "node --check plugins/wp-rest.js && node --check tools/engine_test.mjs",
+    "test": "node tools/engine_test.mjs plugins/wp-rest.js @examples/wp-rest/ext.ma-tt.json | tee /dev/stderr | grep -q 'homeContent'"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

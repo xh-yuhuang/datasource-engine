@@ -1,0 +1,8 @@
+﻿{
+  "base": "https://ma.tt",
+  "pageSize": 10,
+  "maxCats": 5,
+  "countFrom": "content",
+  "coverFrom": "content",
+  "tags": false
+}
